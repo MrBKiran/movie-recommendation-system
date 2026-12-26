@@ -1,0 +1,77 @@
+{
+  "rows": {
+    "train": 70585,
+    "validation": 15125,
+    "test": 15126
+  },
+  "validation_ndcg_by_weight": {
+    "0.0": 0.2493097915144106,
+    "0.3": 0.2539769878688159,
+    "0.5": 0.2544925892004862,
+    "0.7": 0.2543631635133399,
+    "0.9": 0.2519402146192085,
+    "1.0": 0.25809159890168315
+  },
+  "chosen_weight": 1.0,
+  "test_popularity_baseline": {
+    "overall": {
+      "users": 95,
+      "recall_at_10": 0.04150560903226936,
+      "ndcg_at_10": 0.20916326573381566
+    },
+    "by_group": {
+      "warm": {
+        "users": 29,
+        "recall_at_10": 0.04355805275268422,
+        "ndcg_at_10": 0.12833234496668922
+      },
+      "one_positive": {
+        "users": 0
+      },
+      "new": {
+        "users": 66,
+        "recall_at_10": 0.04060377770057193,
+        "ndcg_at_10": 0.2446798824345228
+      },
+      "no_positive": {
+        "users": 0
+      }
+    },
+    "catalogue_coverage": 0.005252229143764504,
+    "mean_popularity": 4.22342762034237,
+    "users_without_eligible_positives": 1,
+    "positives_on_unseen_films": 963,
+    "latency_ms_p95": 0.8317799991345964
+  },
+  "test_hybrid": {
+    "overall": {
+      "users": 95,
+      "recall_at_10": 0.03552064999662501,
+      "ndcg_at_10": 0.1905491170448628
+    },
+    "by_group": {
+      "warm": {
+        "users": 29,
+        "recall_at_10": 0.023952152463504475,
+        "ndcg_at_10": 0.06735496133046423
+      },
+      "one_positive": {
+        "users": 0
+      },
+      "new": {
+        "users": 66,
+        "recall_at_10": 0.04060377770057193,
+        "ndcg_at_10": 0.2446798824345228
+      },
+      "no_positive": {
+        "users": 0
+      }
+    },
+    "catalogue_coverage": 0.016000977158910468,
+    "mean_popularity": 4.141925509040735,
+    "users_without_eligible_positives": 1,
+    "positives_on_unseen_films": 963,
+    "latency_ms_p95": 26.475409999875392
+  },
+  "device": "CPU, Python 3.11.9"
+}
