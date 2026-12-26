@@ -28,7 +28,7 @@ class Model:
         collab = self.S[:, idx].sum(axis=1)
         profile = self.Gn[idx].mean(axis=0)
         content = self.Gn @ (profile / max(np.linalg.norm(profile), 1e-9))
-        return collab, content
+        return np.round(collab, 9), np.round(content, 9)  # ties break the same way everywhere
 
 
 def rank01(x):

@@ -41,7 +41,7 @@
     "mean_popularity": 4.22342762034237,
     "users_without_eligible_positives": 1,
     "positives_on_unseen_films": 963,
-    "latency_ms_p95": 0.8317799991345964
+    "latency_ms_p95": 0.9815499999604071
   },
   "test_hybrid": {
     "overall": {
@@ -71,7 +71,7 @@
     "mean_popularity": 4.141925509040735,
     "users_without_eligible_positives": 1,
     "positives_on_unseen_films": 963,
-    "latency_ms_p95": 26.475409999875392
+    "latency_ms_p95": 27.64908999997714
   },
   "device": "CPU, Python 3.11.9"
 }

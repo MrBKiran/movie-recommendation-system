@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ten films you haven't seen</title>
+<meta name="description" content="Say what you liked and get picks, each with its reason.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>:root{--accent-light:#5b3fa8;--accent-dark:#a893f0}.films{padding-left:1.4em}.films li{padding:10px 0;border-bottom:1px solid var(--line)}.films li>div{display:inline-block;vertical-align:top}.films li>div:first-child{width:min(100%,420px)}</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Ten films you haven't seen</h1>
+<p>Say what you liked and get picks, each with its reason.</p>
+<p class="small"><a href="#evidence">How well it works</a> &nbsp; <a href="https://github.com/MrBKiran/movie-recommendation-system">Source code</a></p>
+</div></header>
+<main>
+<div class="wrap layout">
+<div class="controls"></div>
+<section class="stage" aria-live="polite"><div id="result"></div></section>
+</div>
+<div class="wrap evidence" id="evidence"></div>
+</main>
+<footer class="wrap small muted" style="padding-bottom:32px">Built on MovieLens from GroupLens, University of Minnesota. Non-commercial research use. <a href="DATA-LICENSE.txt">Data licence</a>. No endorsement implied.</footer>
+<div id="tip" role="tooltip"></div>
+<noscript><p class="wrap">This page needs JavaScript.</p></noscript>
+<script src="common.js"></script>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

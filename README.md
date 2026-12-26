@@ -17,7 +17,7 @@ Tests run offline on generated examples and need no account.
 
 ## Data
 
-Download [ml-latest-small.zip](https://files.grouplens.org/datasets/movielens/ml-latest-small.zip) to `data/raw/`. MovieLens is provided by [GroupLens](https://grouplens.org/datasets/movielens/) under its [usage terms](https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html): research use, no redistribution, commercial use needs permission. Without it, the app and `--fictional` run on a generated catalogue.
+Download [ml-latest-small.zip](https://files.grouplens.org/datasets/movielens/ml-latest-small.zip) to `data/raw/`. MovieLens is provided by [GroupLens](https://grouplens.org/datasets/movielens/) under its [usage terms](https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html): research use, no commercial use without permission, and redistribution (including derived data) only under those same conditions. Without it, the app and `--fictional` run on a generated catalogue.
 
 Archive used: SHA-256 `696d65a3dfceac7c45750ad32df2c259311949efec81f0f144fdfb91ebc9e436`.
 
@@ -46,3 +46,15 @@ Full run record: `reports/metrics.json`.
 ## Limitations
 
 Unrated films are unknown, not disliked. No posters. The app keeps selections only for the session, and there is no SQLite store.
+
+## Web page
+
+`docs/` is a static page. It runs the same scoring as the Python code, for films with at least five ratings.
+
+`docs/data.json` is derived from MovieLens and is shared under the dataset's conditions, stated in `docs/DATA-LICENSE.txt`.
+
+```
+python -m http.server -d docs
+```
+
+Then open http://localhost:8000. To refresh the page's data, install `requirements-dev.txt` and run `python -m rec.export` with `PYTHONPATH=src`. `tests/test_site.py` checks the page against the Python code and needs Node.
