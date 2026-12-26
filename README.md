@@ -1,5 +1,7 @@
 # Movie Recommendation System
 
+**Live page:** https://mrbkiran.github.io/movie-recommendation-system/
+
 Recommend ten unseen films and say whether each came from similar viewers, genres or popularity.
 
 ## Setup (Windows PowerShell, Python 3.11)
