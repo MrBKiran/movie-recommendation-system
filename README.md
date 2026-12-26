@@ -2,7 +2,40 @@
 
 **Live page:** https://mrbkiran.github.io/movie-recommendation-system/
 
-Recommend ten unseen films and say whether each came from similar viewers, genres or popularity.
+## What it does
+
+This project suggests ten films you have not seen. You pick films you liked, optionally filter by genre, and each suggestion says why it is there: people with similar ratings liked it, it shares a genre with your picks, or it is simply popular.
+
+With no picks yet, it starts from popular films across different genres.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    zip[("MovieLens ratings and genres")] --> catalog["catalog.py<br/>load, genres, popularity"]
+    catalog --> neighbors["neighbors.py<br/>similar films"]
+    neighbors --> hybrid["hybrid.py<br/>blend viewers and genres"]
+    catalog --> hybrid
+    hybrid --> serve["serve.py<br/>ten picks with reasons"]
+    serve --> app["Streamlit app"]
+    serve --> evaluate["evaluate.py<br/>time-ordered test"]
+    hybrid --> export["export.py"]
+    export --> json[("docs/data.json")]
+    json --> page["Web page<br/>model.js ranks in the browser"]
+```
+
+| File | What it does |
+|---|---|
+| `src/rec/catalog.py` | Loads MovieLens, builds the genre table and a popularity score |
+| `src/rec/neighbors.py` | Film-to-film similarity from ratings, keeping each film's 30 closest |
+| `src/rec/hybrid.py` | Scores films by similar viewers and by genre |
+| `src/rec/serve.py` | Picks ten unseen films, fills gaps with popular ones and writes the reason |
+| `src/rec/evaluate.py` | Measures the blend against plain popularity on later ratings |
+| `src/rec/export.py` | Writes film neighbours and genres for the web page |
+| `app/streamlit_app.py` | Pick films and genres, read the list |
+| `docs/` | The web page: the same ranking in JavaScript |
+
+The viewer part of the blend grows with the number of films you like, up to 0.7 at 20 films. The app and the web page use 0.7, while the latest evaluation picked 1.0 on its validation period.
 
 ## Setup (Windows PowerShell, Python 3.11)
 
@@ -22,10 +55,6 @@ Tests run offline on generated examples and need no account.
 Download [ml-latest-small.zip](https://files.grouplens.org/datasets/movielens/ml-latest-small.zip) to `data/raw/`. MovieLens is provided by [GroupLens](https://grouplens.org/datasets/movielens/) under its [usage terms](https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html): research use, no commercial use without permission, and redistribution (including derived data) only under those same conditions. Without it, the app and `--fictional` run on a generated catalogue.
 
 Archive used: SHA-256 `696d65a3dfceac7c45750ad32df2c259311949efec81f0f144fdfb91ebc9e436`.
-
-## How it works
-
-`CSV or table -> src/rec/ (validate, features, model, evaluate) -> app/streamlit_app.py`
 
 ## Results
 
