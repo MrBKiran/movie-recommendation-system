@@ -11,7 +11,7 @@ With no picks yet, it starts from popular films across different genres.
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     zip[("MovieLens ratings and genres")] --> catalog["catalog.py<br/>load, genres, popularity"]
     catalog --> neighbors["neighbors.py<br/>similar films"]
     neighbors --> hybrid["hybrid.py<br/>blend viewers and genres"]
